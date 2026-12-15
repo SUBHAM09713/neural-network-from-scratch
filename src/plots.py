@@ -7,6 +7,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.ticker import MaxNLocator
 
 NAMES = {"softmax_regression": "Softmax regression", "mlp_sgd_momentum": "MLP, SGD + momentum",
          "mlp_adam_dropout": "MLP, Adam + dropout"}
@@ -26,7 +27,7 @@ def make_all(root: Path):
     ax[0].set(xlabel="epoch", ylabel="training loss", title="Training loss")
     ax[1].set(xlabel="epoch", ylabel="validation accuracy (%)", title="Validation accuracy", ylim=(90, 100))
     for a in ax:
-        a.grid(alpha=.3)
+        a.grid(alpha=.3); a.xaxis.set_major_locator(MaxNLocator(integer=True))
     ax[1].legend(frameon=False)
     fig.tight_layout(); fig.savefig(assets / "training_curves.png"); plt.close(fig)
 
